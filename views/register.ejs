@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Register</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="/stylesheets/style.css">
+    </head>
+    <body class="flex h-screen bg-yellow-400">
+        <div class="w-full max-w-xs m-auto bg-white rounded p-5">
+            <header>
+                <p class="w-20 h-10 text-lg font-bold font-arial mx-auto mb-5">Register</p>
+            </header>
+            <form action="/register" method="POST">
+                <div>
+                    <label class="block mb-2 text-black" for="username">Username</label>
+                    <input class="w-full p-2 mb-6 text-black border-b-2 border-red-500 outline-none focus:bg-gray-300" type="text" id="username" name="username" required>
+                    <p id="usernameValidity" class="hidden text-gray-400">Your name must not contain spaces</p>
+                </div>
+                <%- include('emailAndPasswordBlock.ejs', {passwordTitle : "Password", passwordConfirmTitle : "Confirm Password", operation : "Sign Up", warningMessageValue : ""}) %>
+            <footer>
+                <a class="text-indigo-700 hover:text-indigo-800 text-sm" href="/">I have an account</a>
+            </footer>
+        </div>
+        <script type="module" src="/javascripts/register.js"></script>
+    </body>
+</html>

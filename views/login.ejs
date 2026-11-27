@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Login</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/stylesheets/style.css">
+  </head>
+  <body class="flex h-screen bg-yellow-400">
+    <div class="w-full max-w-xs m-auto bg-white rounded p-5">
+      <header>
+        <p class="w-10 h-10 text-lg font-bold font-arial mx-auto mb-5">Login</p>
+      </header>
+      <form action="/login" method="POST">
+        <div>
+          <label class="block mb-2 text-black" for="email" >Email</label>
+          <input class="w-full p-2 mb-6 text-black border-b-2 border-red-500 outline-none focus:bg-gray-300" type="text" id="email" name="email" required>
+        </div>
+        <div>
+          <label class="block mb-2 text-black" for="password">Password</label>
+          <input class="w-full p-2 mb-6 text-black border-b-2 border-red-500 outline-none focus:bg-gray-300" type="password" id="password" name="password" required>
+        </div>
+        <div class="mb-6">
+          <p class="text-sm text-red-400"><%= warningMessageValue %></p>
+        </div>
+        <div>
+          <input class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 mb-6 rounded cursor-pointer" type="submit" value="Login">
+        </div>
+      </form>
+      <footer>
+        <a class="text-indigo-700 hover:text-indigo-800 text-sm float-left" href="/change-your-password">Forgot Password</a>
+        <a class="text-indigo-700 hover:text-indigo-800 text-sm float-right" href="/register">Create Account</a>
+      </footer>
+    </div>
+  </body>
+</html>
