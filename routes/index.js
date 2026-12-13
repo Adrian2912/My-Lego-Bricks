@@ -1,8 +1,8 @@
 var express = require('express');
 var router = express.Router();
-const database = require("../helpers/db");
 const bcrypt = require("bcrypt");
-/* GET home page. */
+const db = require('../helpers/db.ts');
+
 router.get('/', function(req, res, next) {
   if (!req.session.user) {
     res.render('login', {warningMessageValue : ""});
@@ -24,16 +24,17 @@ router.post('/register', async (req, res) => {
   const username = req.body.username;
   const email = req.body.email;
   const password = await bcrypt.hash(req.body.password, salt);
-  database.addANewUser(username, email, password);
+  db.addANewUser(username, email, password);
   req.session.user = {username, email, password};
   res.send("User added successfully\n" + req.session.user);
 });
 
 router.post('/login', async (req, res) => {
-  const user = await database.getUserByEmail(req.body.email);
+  const user = await db.getUserByEmail(req.body.email);
   if (user !== undefined) {
     const passwordsAreEqual = await bcrypt.compare(req.body.password, user.password);
     if (passwordsAreEqual) {
+      user.user_id = Number(user.user_id);
       req.session.user = user;
       res.send("Welcome back! " + req.session.user.username);
     } else {
@@ -45,11 +46,11 @@ router.post('/login', async (req, res) => {
 });
 
 router.post('/change-password',  async (req, res) => {
- const user = await database.getUserByEmail(req.body.email);
+ const user = await db.getUserByEmail(req.body.email);
  if (user !== undefined) {
   const salt = 10;
   const newPassword = await bcrypt.hash(req.body.password, salt); 
-  await database.changeUserPassword(req.body.email, newPassword);
+  await db.changeUserPassword(req.body.email, newPassword);
   res.redirect('/');
  } else {
 

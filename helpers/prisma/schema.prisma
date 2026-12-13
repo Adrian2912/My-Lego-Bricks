@@ -1,0 +1,17 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model users {
+  user_id  BigInt  @default(autoincrement())
+  username String?
+  email    String
+  password String?
+
+  @@id([user_id, email])
+}

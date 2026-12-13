@@ -1,0 +1,10 @@
+//import "dotenv/config";
+const dec = require("dotenv/config");
+//import { PrismaPg } from "@prisma/adapter-pg";
+const ppb = require("@prisma/adapter-pg");
+//import { PrismaClient } from "../generated/prisma/client";
+const pc = require("../generated/prisma/client.ts");
+const connectionString = `${process.env.DATABASE_URL}`;
+const adapter = new ppb.PrismaPg({ connectionString });//new PrismaPg({ connectionString });
+const prisma = new pc.PrismaClient({ adapter });//new PrismaClient({ adapter });
+module.exports =  { prisma };
