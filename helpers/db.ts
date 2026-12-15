@@ -18,7 +18,7 @@ async function getUserByEmail(userEmail : string) {
 }
 
 async function changeUserPassword(userEmail : string, userPassword :  string) {
-  const user = await myPrisma.prisma.users.update({
+  const user = await myPrisma.prisma.users.updateMany({
     data : { password : userPassword },
     where : { email : userEmail },
   });

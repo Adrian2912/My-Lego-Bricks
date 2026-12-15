@@ -10,8 +10,7 @@ datasource db {
 model users {
   user_id  BigInt  @default(autoincrement())
   username String?
-  email    String
+  email    String @unique
   password String?
-
-  @@id([user_id, email])
+  @@id([user_id])
 }
