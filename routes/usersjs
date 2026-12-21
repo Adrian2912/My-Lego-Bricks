@@ -1,0 +1,72 @@
+let express = require('express');
+let router = express.Router();
+const bcrypt = require("bcrypt");
+const database = require('../helpers/lib/prisma.ts');
+
+router.get('/', function(req, res, next) {
+  if (!req.session.user) {
+    res.render('./login/login', {warningMessageValue : ""});
+  } else {
+    res.send("You are logged in");
+  }
+});
+
+router.get('/register', (req, res) => {
+  res.render('./register/register');
+});
+
+router.get('/change-password', (req, res) => {
+  res.render('./change-password/changeYourPassword');
+});
+
+router.post('/register', async (req, res) => {
+  const salt = 10;
+  const username = req.body.username;
+  const email = req.body.email;
+  const password = await bcrypt.hash(req.body.password, salt);
+  const user = await database.prisma.users.create({
+      data : {
+        username : username,
+        email : email,
+        password : password
+    },
+  });
+  req.session.user = {username, email, password};
+  res.send("User added successfully\n" + req.session.user);
+});
+
+router.post('/login', async (req, res) => {
+  const user = await database.prisma.users.findMany({
+    where : { email : req.body.email }
+  });
+  if (user[0] !== undefined) {
+    const passwordsAreEqual = await bcrypt.compare(req.body.password, user[0].password);
+    if (passwordsAreEqual) {
+      user[0].user_id = Number(user.user_id);
+      req.session.user = user[0];
+      res.send("Welcome back! " + req.session.user.username);
+    } else {
+      res.render("./login/login", {warningMessageValue : "The password is wrong"});
+    }
+  } else {
+    res.render("./login/login", {warningMessageValue : "The user does not exist"});
+  }
+});
+
+router.post('/change-password',  async (req, res) => {
+ const user = await database.prisma.users.findMany({
+    where : { email : req.body.email }
+  });
+ if (user[0] !== undefined) {
+  const salt = 10;
+  const newPassword = await bcrypt.hash(req.body.password, salt); 
+  const user = await database.prisma.users.updateMany({
+    data : { password : newPassword },
+    where : { email : req.body.email },
+  });
+  res.redirect('/');
+ } else {
+  res.redirect('/change-password');
+ }
+});
+module.exports = router;
