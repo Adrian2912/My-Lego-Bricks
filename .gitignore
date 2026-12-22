@@ -2,3 +2,4 @@
 .env
 ../helpers/generated/prisma
 generated/prisma
+/bin
